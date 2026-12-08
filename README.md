@@ -1,69 +1,63 @@
-# OKBIN | مرجع تخصصی شبکه، پروتکل‌های مدرن و ارتباطات امن
+# راهنمای اتصال و عیب‌یابی VPN | OkBin (اوکی بین)
 
-[![Website](https://img.shields.io/badge/Website-okbinvpn.com-0EFDC2?style=for-the-badge)](https://okbinvpn.com)
-[![Telegram Bot](https://img.shields.io/badge/Telegram_Bot-@okbin__bot-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/okbin_bot)
-[![Telegram Channel](https://img.shields.io/badge/Channel-@okbin__vpn-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/okbin_vpn)
+> **افشا:** این مخزن را [OkBin](https://okbinvpn.com)، فروشنده‌ی اشتراک VPN، نگه‌داری می‌کند. راهنماها برای هر کانفیگ سازگار کاربرد دارند، نه فقط سرویس ما.
 
-**OKBIN (`okbinvpn.com`)** یک پلتفرم تخصصی در حوزه زیرساخت‌های ارتباطی، بهینه‌سازی مسیرهای شبکه (Routing) و ارائه سرویس‌های اتصال امن و پرسرعت برای کاربران اینترنت است.
+محتوا: آموزش اتصال، چک‌لیست عیب‌یابی و دو اسکریپت کوچک برای تشخیص مشکل DNS و پینگ.
+در این مخزن **کانفیگ منتشر نمی‌شود**.
 
----
+## اتصال در چهار مرحله
 
-## 📊 مقایسه فنی پروتکل‌های مدرن شبکه
+۱. یک کلاینت نصب کنید:
 
-| پروتکل (Protocol) | تکنولوژی رمزنگاری | بهترین کاربرد | سازگاری با اینترنت موبایل |
-| :--- | :--- | :--- | :--- |
-| **VLESS + Reality** | TLS 1.3 / uTLS Fingerprint | عبور پایدار از محدودیت‌های شدید و وب‌گردی سریع | متغیر — روی خطوط ثابت/ایرانسل معمولاً خوب، روی برخی اپراتورهای موبایل (مثل همراه اول) ممکن است فیلتر شود؛ باید روی خط خودت تست شود |
-| **VLESS + XHTTP (پشت CDN)** | TLS 1.3 over HTTP/2-3 | عبور از فیلترینگ موبایل سخت‌گیرانه | معمولاً پایدارترین گزینه برای اینترنت موبایل در ایران |
-| **Hysteria 2** | QUIC / UDP Congestion Control | کاهش شدید پینگ در بازی‌های آنلاین و استریم 4K | عالی در شبکه‌های پرنوسان |
-| **WireGuard / AmneziaWG** | Noise Protocol Framework | اتصال مستقیم در سطح سیستم‌عامل با کمترین مصرف باتری | پایدار و سبک |
+| سیستم | برنامه |
+|---|---|
+| اندروید | [v2rayNG](https://github.com/2dust/v2rayNG/releases) یا [Hiddify](https://github.com/hiddify/hiddify-app/releases) |
+| آیفون و آیپد | Streisand یا V2Box (App Store) |
+| ویندوز | [v2rayN](https://github.com/2dust/v2rayN/releases) یا Hiddify |
+| مک و لینوکس | Hiddify |
 
-> فیلترینگ اپراتورهای موبایل ایران زمان به زمان تغییر می‌کند؛ به همین دلیل اشتراک OkBin همیشه چند پروتکل را در یک لینک می‌دهد تا بتوانید بسته به شرایط لحظه‌ای جابه‌جا شوید.
+۲. لینک اشتراک (Subscription) را از سرویس‌دهنده‌ی خود کپی کنید.
+۳. در برنامه گزینه‌ی افزودن از کلیپ‌بورد (یا Add Subscription) را بزنید و اشتراک را به‌روزرسانی کنید.
+۴. تست تأخیر بگیرید، یک کانفیگ را انتخاب و وصل شوید.
 
----
+## وصل نمی‌شود؟ به این ترتیب بررسی کنید
 
-## 📚 راهنمای جامع اتصال و مقالات آموزشی (OKBIN Blog)
+1. **ساعت و تاریخ دستگاه** روی حالت خودکار باشد؛ اختلاف ساعت اتصال TLS را رد می‌کند.
+2. **اشتراک را به‌روزرسانی کنید**؛ ممکن است آدرس سرورها عوض شده باشد.
+3. **کانفیگ دیگری** از همان لینک را امتحان کنید.
+4. **شبکه را عوض کنید** (وای‌فای ↔ اینترنت همراه). رفتار اپراتورها یکسان نیست.
+5. **DNS** را بررسی کنید (اسکریپت زیر).
+6. وصل است ولی سایت باز نمی‌شود: [راهنمای کامل این حالت](https://blog.okbinvpn.com/vpn-vasl-shod-internet-nadaram.html)
 
-برای مشاهده آموزش‌های تصویری گام‌به‌گام و عیب‌یابی تخصصی، به بخش آموزش وب‌سایت مراجعه کنید:
+## اسکریپت‌ها
 
-* 📱 **آموزش اتصال در اندروید:**
-  * [راهنمای کامل تنظیم و اتصال V2Box در اندروید](https://blog.okbinvpn.com/amoozesh-v2box-android.html)
-  * [آموزش جامع برنامه v2rayNG در اندروید](https://blog.okbinvpn.com/amoozesh-etesal-v2rayng.html)
-* 🍎 **آموزش اتصال در آیفون (iOS):**
-  * [راهنمای نصب و راه‌اندازی V2Box در آیفون و آیپد](https://blog.okbinvpn.com/amoozesh-v2box-iphone.html)
-* 💻 **آموزش اتصال در کامپیوتر (Windows / macOS / Linux):**
-  * [آموزش تنظیم کلاینت Nekoray در ویندوز](https://blog.okbinvpn.com/v2ray-windows-nekoray.html)
-* 🛠️ **عیب‌یابی و بهینه‌سازی:**
-  * [مقایسه بهترین اپلیکیشن‌های اتصال و فیلترشکن](https://blog.okbinvpn.com/moghayese-app-filtershekan-2026.html)
-  * [راهنمای دسترسی پایدار به ابزارهای هوش مصنوعی (ChatGPT)](https://blog.okbinvpn.com/dastresi-hoosh-masnoei-chatgpt-iran.html)
-  * [کاهش پینگ و بهینه‌سازی اتصال برای گیمینگ](https://blog.okbinvpn.com/vpn-gaming-ping.html)
-
----
-
-## 🛠️ ابزار تست سریع DNS و پینگ
-
-[`dns-ping-test.sh`](./dns-ping-test.sh) پینگ شما به چند DNS عمومی معروف (Cloudflare، Google، Quad9، AdGuard، OpenDNS) را می‌سنجد — مفید برای تشخیص اینکه آیا مشکل اتصال از DNS است یا از مسیر شبکه.
+روی لینوکس، مک یا Termux:
 
 ```bash
-chmod +x dns-ping-test.sh
-./dns-ping-test.sh
+sh dns-hijack-check.sh example.com   # آیا DNS شبکه آدرس دامنه را دستکاری می‌کند؟
+bash dns-ping-test.sh                # پینگ تا چند DNS عمومی
 ```
 
-برای تست سرعت دانلود و بررسی IP/کشور فعلی‌تان (بدون نصب هیچ برنامه‌ای)، از ابزار وب رایگان ما استفاده کنید: [okbinvpn.com/speedtest.html](https://okbinvpn.com/speedtest.html)
+`dns-hijack-check.sh` جواب DNS شبکه‌ی شما را با جواب رمزنگاری‌شده‌ی (DoH) کلادفلر مقایسه می‌کند. آدرس‌های `10.10.34.x` نشانه‌ی شناخته‌شده‌ی صفحه‌ی فیلترینگ‌اند. تفاوت ساده‌ی دو جواب به‌تنهایی دلیل دستکاری نیست، چون CDNها بسته به مکان آدرس متفاوت می‌دهند.
 
----
+## پروتکل‌ها به زبان ساده
 
-## 🤝 مشارکت (Contributing)
+| نام | روی چه چیزی کار می‌کند | نکته |
+|---|---|---|
+| VLESS + WebSocket + TLS | TCP، شبیه ترافیک HTTPS | پشت CDN قابل استفاده است |
+| VLESS + Reality | TCP | بدون نیاز به دامنه و گواهی خودی |
+| Hysteria2 | QUIC / UDP | روی شبکه‌ی پرتلفات مفید است؛ اگر UDP محدود باشد کار نمی‌کند |
+| WireGuard | UDP | سبک؛ الگوی آن قابل شناسایی است |
 
-اگر روشی برای عیب‌یابی شبکه در ایران پیدا کردید که اینجا نیست، خوشحال می‌شویم با یک Pull Request اضافه‌اش کنید. لطفاً:
-- ادعاهای فنی را فقط وقتی اضافه کنید که روی حداقل یک اپراتور واقعی تست شده باشد (فیلترینگ موبایل ایران به‌شدت متغیر است).
-- از افزودن لینک کانفیگ یا اطلاعات شخصی/حساس خودداری کنید.
+هیچ پروتکلی همیشه و روی همه‌ی اپراتورها بهتر نیست؛ روی خط خودتان امتحان کنید.
 
----
+## درباره‌ی اشتراک OkBin
 
-## 🔗 راه‌های ارتباطی و دسترسی سریع
+- هر اشتراک ۷ کانفیگ از ۶ کشور دارد؛ همه **VLESS روی WebSocket و TLS**.
+- پلن‌ها حجمی و بدون تاریخ انقضا هستند: [تعرفه‌ها](https://okbinvpn.com/plans.html)
+- تست رایگان ۲۰۰ مگابایتی یک‌روزه: [@okbin_bot](https://t.me/okbin_bot)
+- پشتیبانی: [@OkBinSupport](https://t.me/OkBinSupport) — [تست سرعت و IP](https://okbinvpn.com/speedtest.html) — [وبلاگ](https://blog.okbinvpn.com)
 
-* 🌐 **وب‌سایت اصلی:** [https://okbinvpn.com](https://okbinvpn.com)
-* 📖 **مرکز آموزش و مقالات شبکه:** [https://blog.okbinvpn.com](https://blog.okbinvpn.com)
-* 🤖 **ربات تحویل آنی اشتراک:** [@okbin_bot](https://t.me/okbin_bot)
-* 📢 **کانال اطلاع‌رسانی و وضعیت سرورها:** [@okbin_vpn](https://t.me/okbin_vpn)
-* 💬 **پشتیبانی مستقیم:** [@OkBinSupport](https://t.me/OkBinSupport)
+## مشارکت
+
+اصلاح و تجربه‌ی خود را با Pull Request بفرستید. ادعای مربوط به اپراتور را همراه تاریخ و نحوه‌ی تست بنویسید و کانفیگ یا اطلاعات شخصی نفرستید.
